@@ -202,6 +202,7 @@ h2{margin:0 0 6px}
 .dots i{width:11px;height:11px;border-radius:50%;border:2px solid #fff9}
 .dots i.on{background:var(--brass);border-color:var(--brass)}
 .dots i.on.t1{background:#ef8d78;border-color:#ef8d78}
+.hand.big{gap:8px;bottom:6px}.hand.big .d{--s:48px}.hand.big .st.ok{transform:translateY(-6px)}.hand.big .st.sel{transform:translateY(-12px)}.mine.big{left:12px;width:auto;text-align:left;bottom:88px}.ctl.big{width:200px}
 </style>
 </head>
 <body>
@@ -998,8 +999,8 @@ function render(){
 ${seat(1)}${seat(2)}${seat(3)}
 <div class="abs board" style="transform:translateY(${ty}px) scale(${bf});transform-origin:348px ${AY}px">${its.length?stones:'<p class="empty">De tafel is nog leeg</p>'}</div>
 
-<div class="abs hand${G.over?' end':''}">${G.hands[0].map((s,i)=>`<button class="st${mine&&ok.has(i)?' ok':''}${mine&&!ok.has(i)?' no':''}${G.sel===i?' sel':''}${best&&best.m.i===i?' best':''}" ${mine?'':'disabled'} onclick="pick(${i})" aria-label="Steen ${s.a}-${s.b}">${dom(s.a,s.b,1)}</button>`).join('')}</div>
-${G.over?endp:`<div class="abs mine lift${G.turn===0?' turn':''}"><span class="nm">Zuid${rl(0)}</span></div><div class="abs ctl"><div>${status}</div><div class="cbtn">${C.tips?`<button class="hintb${canHint?' on':''}" onclick="toggleHint()" ${canHint?'':'disabled'} aria-label="Tip: wat denken je maat en de tegenstanders?">💡</button>`:''}<button class="tik" onclick="tik()" ${mine&&!mv.length?'':'disabled'}>Tik op tafel (pas)</button></div></div>`}${fx}${hintHTML(ev)}${infoHTML()}${lvInfoHTML()}${tipHTML()}`;
+<div class="abs hand${G.over?' end':''}${mine?' big':''}">${G.hands[0].map((s,i)=>`<button class="st${mine&&ok.has(i)?' ok':''}${mine&&!ok.has(i)?' no':''}${G.sel===i?' sel':''}${best&&best.m.i===i?' best':''}" ${mine?'':'disabled'} onclick="pick(${i})" aria-label="Steen ${s.a}-${s.b}">${dom(s.a,s.b,1)}</button>`).join('')}</div>
+${G.over?endp:`<div class="abs mine lift${G.turn===0?' turn':''}${mine?' big':''}"><span class="nm">Zuid${rl(0)}</span></div><div class="abs ctl${mine?' big':''}"><div>${status}</div><div class="cbtn">${C.tips?`<button class="hintb${canHint?' on':''}" onclick="toggleHint()" ${canHint?'':'disabled'} aria-label="Tip: wat denken je maat en de tegenstanders?">💡</button>`:''}<button class="tik" onclick="tik()" ${mine&&!mv.length?'':'disabled'}>Tik op tafel (pas)</button></div></div>`}${fx}${hintHTML(ev)}${infoHTML()}${lvInfoHTML()}${tipHTML()}`;
   smooth(ty,bf,its.length);
 }
 fit();render();addEventListener('resize',fit);
